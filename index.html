@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mRBY2ViIniVnEET7wxkEZ7MW4kwK28yzK26jC/d60cM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AfRO/L9s44jaqA2qkmZOh4R2qIWyZL0yajOKRYdebeQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Area riservata</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -118,7 +118,8 @@ th button[data-on]{color:var(--ink)}
 td{padding:12px 16px 12px 0;border-bottom:1px solid #212a2d;vertical-align:middle;font-size:14px;overflow-wrap:anywhere}
 tbody tr:last-child td{border:0}
 tbody tr:hover{background:var(--fill)}tbody tr.sel-on{background:var(--planbg)}
-.c0{width:44px}.c1{width:29%}.c5{width:200px}
+.c0{width:44px}.c1{width:27%}.c4{width:136px}.c5{width:170px}
+.c4 b,.cf b{font-weight:500;font-size:15px;white-space:nowrap}.c4 small{display:block;font-size:13px;color:var(--soft)}.c4 .none,.cf{font-size:13px;line-height:1.4;color:var(--soft)}.cf{margin-top:8px}.cf b{color:var(--ink);margin-right:8px}
 .pick{display:grid;place-items:center;width:44px;height:44px}
 .pick input{width:18px;height:18px;accent-color:var(--teal2);cursor:inherit}
 .who{display:flex;gap:14px;align-items:center;background:none;border:0;padding:0;text-align:left;width:100%}
@@ -169,12 +170,12 @@ legend{font-size:18px;font-weight:500;padding:0;margin-bottom:12px}
 #toast{z-index:30}
 .bar{background:var(--alertbg);color:var(--alert);padding-block:12px}
 
-@media(max-width:1399px){.dash{grid-template-columns:repeat(12,minmax(0,1fr))}.side{grid-column:1/13;grid-row:auto;flex-direction:row}.next{flex:1.6}.hero{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}.hero p{margin-top:auto}#nextl{min-height:240px}.c1{width:27%}.c5{width:170px}}
+@media(max-width:1399px){.dash{grid-template-columns:repeat(12,minmax(0,1fr))}.side{grid-column:1/13;grid-row:auto;flex-direction:row}.next{flex:1.6}.hero{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}.hero p{margin-top:auto}#nextl{min-height:240px}.c1{width:25%}.c5{width:160px}}
 @media(max-width:1000px){
 .places{display:none}.prog,.cal{grid-column:1/13;grid-row:auto}
 .stats{grid-template-columns:repeat(6,1fr);row-gap:22px}.stat{grid-column:span 2}.stat:nth-child(4){grid-column:span 3;border-left:0}.stat:nth-child(5){grid-column:span 3}
 thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:16px 0;border-bottom:1px solid var(--line);gap:4px 8px}tbody tr:last-child{border:0}tbody tr:hover{background:none}
-td{border:0;padding:0;grid-column:1/-1}td.c0{grid-column:2;grid-row:1;width:auto}td.c1{grid-column:1;grid-row:1;width:auto;margin-bottom:6px}td.c5{width:auto}
+td{border:0;padding:0;grid-column:1/-1}td.c0{grid-column:2;grid-row:1;width:auto}td.c1{grid-column:1;grid-row:1;width:auto;margin-bottom:6px}td.c4,td.c5{width:auto}td.c4 small{display:inline;margin-left:8px}
 td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0,1fr);line-height:1.4;padding-block:2px}td[data-l]::before{content:attr(data-l);color:var(--soft);font-size:13px}td[data-l] a{padding-block:4px}
 .stc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.stc .sub{margin:0}}
 @media(max-width:720px){
@@ -185,7 +186,7 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
 .side{flex-direction:column}.hero{order:-1}.hero p{margin-top:24px}
 .prow{gap:20px}.box #head{order:-1;width:100%;margin:0;text-align:left}.gauge{gap:1px}
 .legend{display:none}.day{grid-template-columns:52px 1fr 52px;gap:6px;font-size:13px;min-height:44px}.cells{gap:2px}.cells i{height:18px;border-radius:4px}
-.list{padding:12px 14px 4px}.search{flex:1 1 200px}.seg.vista{order:1}.sel{order:2;flex:1 1 30%;max-width:none;padding:0 10px;font-size:14px}
+.list{padding:12px 14px 4px}.search{flex:1 1 200px}.seg.vista{order:1}.sel{order:2;flex:1 1 calc(50% - 8px);max-width:none;padding:0 10px;font-size:14px}#fo{flex-basis:100%}
 .pb,.pf{padding-inline:16px}.ph{padding-left:16px}
 .dock{width:calc(100vw - 24px)}.dock span{margin-right:auto}}
 @media(max-width:420px){fieldset{grid-template-columns:1fr}}
@@ -238,6 +239,7 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
       <label class="vh" for="fp">Progetto</label><select class="sel" id="fp"></select>
       <label class="vh" for="fg">Settore</label><select class="sel" id="fg"></select>
       <label class="vh" for="fe">Esito</label><select class="sel" id="fe"></select>
+      <label class="vh" for="fo">Ordina</label><select class="sel" id="fo"><option value="data:1">Ordina: data invio</option><option value="fatturato:-1">Fatturato: dal più alto</option><option value="fatturato:1">Fatturato: dal più basso</option><option value="nome:1">Nome: dalla A alla Z</option></select>
       <div class="seg vista" role="group" aria-label="Vista"><button data-v="elenco" aria-label="Elenco"><svg class="i" aria-hidden="true"><use href="#rows"/></svg></button><button data-v="galleria" aria-label="Galleria"><svg class="i" aria-hidden="true"><use href="#cells"/></svg></button></div>
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="Stato email"></div>
@@ -266,6 +268,9 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
       <label class="f w">Sito nuovo<input id="f-sitoNuovo" name="sitoNuovo" type="url" autocomplete="off"><em id="e-sitoNuovo" hidden></em></label>
       <label class="f">Progetto<select id="f-progetto" name="progetto"><option>Tecnici</option><option>Real Estate</option></select></label>
       <label class="f">Settore<input id="f-gruppo" name="gruppo" list="gruppi" autocomplete="off"></label>
+      <label class="f">Fatturato in euro<input id="f-fatturato" name="fatturato" inputmode="numeric" autocomplete="off"><em id="e-fatturato" hidden></em></label>
+      <label class="f">Anno del bilancio<input id="f-fatturatoAnno" name="fatturatoAnno" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label class="f w">Nota sul fatturato<input id="f-fatturatoNota" name="fatturatoNota" autocomplete="off"></label>
       <label class="f">Comune<input id="f-comune" name="comune" autocomplete="off"></label>
       <label class="f">Telefono<input id="f-telefono" name="telefono" type="tel" autocomplete="off"></label>
       <label class="f w">Note<textarea id="f-note" name="note"></textarea></label>
@@ -358,12 +363,17 @@ const key=r=>{const k=(STATI[r.emailStato]||STATI['non prevista'])[0];return k==
 const label=k=>k==='conferma'?'Da confermare':Object.values(STATI).find(s=>s[0]===k)[1];
 const when=r=>{const k=key(r);return k==='inviata'||k==='contattata'||k==='respinta'?(r.inviataIl?'il '+fd(r.inviataIl):''):r.emailData&&(k==='programmata'||k==='conferma')?'per il '+fd(r.emailData):''};
 const stato=r=>{const k=key(r);return `<span class="st ${k}">${icon(k)}${label(k)}</span>`};
+// fatturato: numero in euro o null; se manca, fatturatoNota dice perché
+const haF=r=>typeof r.fatturato==='number';
+const eur=n=>n>=1e6?(n/1e6).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:n<1e7?2:1})+' mln €':n>=1e3?Math.round(n/1e3).toLocaleString('it-IT')+' mila €':n.toLocaleString('it-IT')+' €';
+const fatt=r=>haF(r)?`<b title="${esc(r.fatturato.toLocaleString('it-IT')+' €'+(r.fatturatoNota?'. '+r.fatturatoNota:''))}">${esc(eur(r.fatturato))}</b><small>${r.fatturatoAnno?'bilancio '+esc(r.fatturatoAnno):''}</small>`:`<span class="none">${esc(r.fatturatoNota||'Non trovato')}</span>`;
 const sub=r=>[when(r),r.esito?ESITI[r.esito]||r.esito:''].filter(Boolean).join(', ');
 const pic=(r,big)=>T(r.miniatura)?`<img class="th" src="${T(r.miniatura)}" alt="" loading="lazy" width="${big?320:80}" height="${big?200:50}">`:`<span class="th" aria-hidden="true">${esc((r.nome||'?').replace(/[^A-Za-zÀ-ú0-9 ]/g,'').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>`;
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f’'.]/g,'').toLowerCase();
 
 const base=()=>{const q=plain(S.q).split(/\s+/).filter(Boolean);return rows.filter(r=>(!S.p||r.progetto===S.p)&&(!S.g||r.gruppo===S.g)&&(!S.e||(S.e==='nessuna'?!r.esito:r.esito===S.e))&&(!S.day||r.emailData===S.day)&&(!q.length||(h=>q.every(w=>h.includes(w)))(plain([r.nome,r.comune,r.gruppo,r.email,r.sitoAttuale,r.sitoNuovo,r.note].join(' ')))))};
 const shown=()=>{const v=base().filter(r=>S.tab==='tutti'||key(r)===S.tab),by={nome:r=>plain(r.nome),data:r=>r.inviataIl||r.emailData||'9999',email:r=>plain(r.email)||'~',nuovo:r=>plain(r.sitoNuovo)||'~',attuale:r=>plain(host(r.sitoAttuale))||'~'}[S.sort];
+  if(S.sort==='fatturato')return v.sort((x,y)=>haF(x)!==haF(y)?(haF(x)?-1:1):haF(x)?(x.fatturato-y.fatturato)*S.dir:x.nome.localeCompare(y.nome,'it'));
   return v.map(r=>[by(r),r]).sort((x,y)=>(x[0]<y[0]?-1:x[0]>y[0]?1:(x[1].ordine??999)-(y[1].ordine??999))*S.dir).map(x=>x[1])};
 
 function band(){
@@ -400,6 +410,7 @@ function render(){
   band();
   const uniq=f=>[...new Set(rows.map(r=>r[f]).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'it')).map(x=>[x,x]);
   opts('fp','Tutti i progetti',uniq('progetto'),S.p);opts('fg','Tutti i settori',uniq('gruppo'),S.g);opts('fe','Tutti gli esiti',Object.entries(ESITI).map(([k,v])=>[k||'nessuna',v]),S.e);
+  const o=S.sort+':'+S.dir;$('fo').value=[...$('fo').options].some(x=>x.value===o)?o:'';$('fo').classList.toggle('on',S.sort==='fatturato');
   $('gruppi').innerHTML=uniq('gruppo').map(([v])=>`<option value="${esc(v)}">`).join('');
   const b=base(),n={tutti:b.length};b.forEach(r=>n[key(r)]=(n[key(r)]||0)+1);
   $('tabs').innerHTML=TABS.filter(([k])=>k==='tutti'||n[k]||S.tab===k).map(([k,t])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}<b>${n[k]||0}</b></button>`).join('');
@@ -410,8 +421,8 @@ function render(){
   const ids=new Set(v.map(r=>r.id));picked.forEach(i=>ids.has(i)||picked.delete(i));
   const H=(k,t,c='')=>`<th class="${c}" ${S.sort===k?`aria-sort="${S.dir>0?'ascending':'descending'}"`:''}><button data-sort="${k}" ${S.sort===k?'data-on':''}>${t}${S.sort===k?`<span aria-hidden="true">${S.dir>0?'↑':'↓'}</span>`:''}</button></th>`;
   $('out').innerHTML=!v.length?`<div class="empty"><h3>${rows.length?'Nessun cliente con questi filtri':'Il registro è vuoto'}</h3><p>${rows.length?'Prova con un altro nome oppure azzera i filtri.':'Aggiungi il primo cliente con il pulsante in alto.'}</p></div>`
-  :S.vista==='galleria'?`<ul class="grid">${v.map(r=>`<li class="card"><button class="who" data-open="${esc(r.id)}">${pic(r,1)}<strong>${esc(r.nome)}</strong><small>${esc([r.comune,r.gruppo].filter(Boolean).join(', '))}</small></button>${stato(r)}<small class="sub" style="margin-top:6px">${esc(sub(r))}</small></li>`).join('')}</ul>`
-  :`<table><thead><tr><th class="c0"><label class="pick"><span class="vh">Seleziona tutti</span><input type="checkbox" id="all"></label></th>${H('nome','Cliente','c1')}${H('attuale','Sito attuale','old')}${H('nuovo','Sito nuovo')}${H('email','Email')}${H('data','Stato email','c5')}</tr></thead><tbody>${v.map(r=>`<tr class="${picked.has(r.id)?'sel-on':''}"><td class="c0"><label class="pick"><span class="vh">Seleziona ${esc(r.nome)}</span><input type="checkbox" data-pick="${esc(r.id)}" ${picked.has(r.id)?'checked':''}></label></td><td class="c1"><button class="who" data-open="${esc(r.id)}">${pic(r)}<span><strong>${esc(r.nome)}</strong><small>${esc([r.comune,r.gruppo].filter(Boolean).join(', '))}</small></span></button></td><td class="old" data-l="Sito attuale">${a(r.sitoAttuale,host(r.sitoAttuale))}</td><td data-l="Sito nuovo">${r.sitoNuovo?a(r.sitoNuovo,newShort(r.sitoNuovo)):`<span class="none">${r.sitoStato==='solo locale'?'Solo in locale':'Nessuno'}</span>`}</td><td data-l="Email">${r.email?esc(r.email):'<span class="none">Nessuna</span>'}</td><td class="c5"><div class="stc">${stato(r)}<small class="sub">${esc(sub(r))}</small></div></td></tr>`).join('')}</tbody></table>`;
+  :S.vista==='galleria'?`<ul class="grid">${v.map(r=>`<li class="card"><button class="who" data-open="${esc(r.id)}">${pic(r,1)}<strong>${esc(r.nome)}</strong><small>${esc([r.comune,r.gruppo].filter(Boolean).join(', '))}</small></button><div class="cf">${fatt(r)}</div>${stato(r)}<small class="sub" style="margin-top:6px">${esc(sub(r))}</small></li>`).join('')}</ul>`
+  :`<table><thead><tr><th class="c0"><label class="pick"><span class="vh">Seleziona tutti</span><input type="checkbox" id="all"></label></th>${H('nome','Cliente','c1')}${H('attuale','Sito attuale','old')}${H('nuovo','Sito nuovo')}${H('fatturato','Fatturato','c4')}${H('email','Email')}${H('data','Stato email','c5')}</tr></thead><tbody>${v.map(r=>`<tr class="${picked.has(r.id)?'sel-on':''}"><td class="c0"><label class="pick"><span class="vh">Seleziona ${esc(r.nome)}</span><input type="checkbox" data-pick="${esc(r.id)}" ${picked.has(r.id)?'checked':''}></label></td><td class="c1"><button class="who" data-open="${esc(r.id)}">${pic(r)}<span><strong>${esc(r.nome)}</strong><small>${esc([r.comune,r.gruppo].filter(Boolean).join(', '))}</small></span></button></td><td class="old" data-l="Sito attuale">${a(r.sitoAttuale,host(r.sitoAttuale))}</td><td data-l="Sito nuovo">${r.sitoNuovo?a(r.sitoNuovo,newShort(r.sitoNuovo)):`<span class="none">${r.sitoStato==='solo locale'?'Solo in locale':'Nessuno'}</span>`}</td><td class="c4" data-l="Fatturato"><span>${fatt(r)}</span></td><td data-l="Email">${r.email?esc(r.email):'<span class="none">Nessuna</span>'}</td><td class="c5"><div class="stc">${stato(r)}<small class="sub">${esc(sub(r))}</small></div></td></tr>`).join('')}</tbody></table>`;
   dock();
 }
 function dock(){const n=picked.size;$('dock').hidden=!n;$('dockn').textContent=n===1?'1 selezionato':n+' selezionati';const al=$('all');if(al){const t=shown().length;al.checked=n>0&&n===t;al.indeterminate=n>0&&n<t}}
@@ -432,19 +443,21 @@ function open(r){
   $('ptop').innerHTML=r?`${T(r.miniatura)?`<img class="shot" src="${T(r.miniatura)}" alt="Home del sito nuovo di ${esc(r.nome)}">`:''}<div class="golinks">${web(r.sitoNuovo)?`<a class="btn" href="${esc(r.sitoNuovo)}" target="_blank" rel="noopener noreferrer">Apri sito nuovo</a>`:''}${web(r.sitoAttuale)?`<a class="btn" href="${esc(r.sitoAttuale)}" target="_blank" rel="noopener noreferrer">Apri sito attuale</a>`:''}</div>${r.creato?`<small class="sub">Sito nuovo creato il ${esc(fd(r.creato,{day:'numeric',month:'long',year:'numeric'}))}${r.pagine>1?`, ${esc(r.pagine)} pagine`:r.pagine===1?', solo la home':''}</small>`:''}`:'';
   $('f-emailStato').innerHTML=Object.entries(STATI).map(([k,v])=>`<option value="${esc(k)}">${v[1]}</option>`).join('');
   $('f-esito').innerHTML=Object.entries(ESITI).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`).join('');
-  for(const e of $('form').elements)if(e.name)e.value=d[e.name]??'';
+  for(const e of $('form').elements)if(e.name)e.value=e.name==='fatturato'&&haF(d)?d.fatturato.toLocaleString('it-IT'):d[e.name]??'';
   err();$('panel').showModal();$('panel').scrollTop=0;if(!r)$('f-nome').focus();
 }
-function err(m={}){for(const n of['nome','email','sitoAttuale','sitoNuovo']){const e=$('e-'+n);e.hidden=!m[n];e.textContent=m[n]||'';$('f-'+n).setAttribute('aria-invalid',!!m[n])}const f=Object.keys(m)[0];if(f)$('f-'+f).focus()}
+function err(m={}){for(const n of['nome','email','sitoAttuale','sitoNuovo','fatturato']){const e=$('e-'+n);e.hidden=!m[n];e.textContent=m[n]||'';$('f-'+n).setAttribute('aria-invalid',!!m[n])}const f=Object.keys(m)[0];if(f)$('f-'+f).focus()}
 $('f-emailStato').onchange=e=>{if(['inviata','contattata da Andrea'].includes(e.target.value)&&!$('f-inviataIl').value)$('f-inviataIl').value=today()};
 $('form').onsubmit=async ev=>{ev.preventDefault();
   const d={};for(const e of ev.target.elements)if(e.name)d[e.name]=e.value.trim();
   for(const k of['sitoAttuale','sitoNuovo'])if(d[k]&&!web(d[k]))d[k]='https://'+d[k];
   const m={};if(!d.nome)m.nome='Scrivi il nome del cliente.';if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))m.email='Questo indirizzo non è completo.';
   for(const k of['sitoAttuale','sitoNuovo'])if(d[k]&&!/^https?:\/\/[^\s/]+\.[^\s]+$/.test(d[k]))m[k]='Scrivi un indirizzo come www.azienda.it.';
+  const nf=d.fatturato.replace(/[€\s.]/g,'').replace(/,\d*$/,'');if(nf&&!/^\d+$/.test(nf))m.fatturato='Scrivi solo la cifra, per esempio 1.250.000.';
   err(m);if(Object.keys(m).length)return;
+  d.fatturato=nf?+nf:null;d.fatturatoAnno=/^\d{4}$/.test(d.fatturatoAnno)?+d.fatturatoAnno:null;
   const b=$('save');b.disabled=true;let ok;
-  if(editing){const r=rows.find(x=>x.id===editing)||{},c=Object.fromEntries(Object.entries(d).filter(([k,v])=>v!==(r[k]??'')));ok=!Object.keys(c).length||await write([[editing,c]])}
+  if(editing){const r=rows.find(x=>x.id===editing)||{},c=Object.fromEntries(Object.entries(d).filter(([k,v])=>(v??'')!==(r[k]??'')));ok=!Object.keys(c).length||await write([[editing,c]])}
   else if(!col){toast('Il registro non è collegato: il cliente non è stato aggiunto.');ok=false}
   else try{await col.doc().set({...d,sitoStato:d.sitoNuovo?'online':'nessuno',creato:'',pagine:0,aggiornato:today()});ok=true;toast('Cliente aggiunto.')}catch(e){toast(why(e));ok=false}
   b.disabled=false;if(ok)$('panel').close()};
@@ -464,10 +477,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(d.tab){S.tab=d.tab;render();document.querySelector(`[data-tab=${d.tab}]`)?.focus()}
   else if(d.day){S.day=S.day===d.day?'':d.day;render();document.querySelector(`[data-day="${d.day}"]`)?.focus({preventScroll:true});if(S.day)giu()}
   else if(d.v){S.vista=d.v;picked.clear();try{localStorage.setItem('vista',d.v)}catch{}render()}
-  else if(d.sort){S.dir=S.sort===d.sort?-S.dir:1;S.sort=d.sort;render();document.querySelector(`[data-sort=${d.sort}]`)?.focus()}});
+  else if(d.sort){S.dir=S.sort===d.sort?-S.dir:d.sort==='fatturato'?-1:1;S.sort=d.sort;render();document.querySelector(`[data-sort=${d.sort}]`)?.focus()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.pick){t.checked?picked.add(t.dataset.pick):picked.delete(t.dataset.pick);t.closest('tr').classList.toggle('sel-on',t.checked);dock()}
   else if(t.id==='all'){picked=new Set(t.checked?shown().map(r=>r.id):[]);render();$('all')?.focus()}
+  else if(t.id==='fo'){const [k,d]=t.value.split(':');S.sort=k;S.dir=+d;render()}
   else if({fp:1,fg:1,fe:1}[t.id]){S[t.id[1]]=t.value;render()}});
 $('q').oninput=e=>{S.q=e.target.value;render()};
 $('reset').onclick=()=>{S={...V0,vista:S.vista};$('q').value='';render();$('q').focus()};
@@ -478,7 +492,7 @@ $('marksent').onclick=async()=>{const l=rows.filter(r=>picked.has(r.id)),old=l.m
   const ok=await write(l.map(r=>[r.id,{emailStato:'inviata',inviataIl:r.inviataIl||(r.emailData&&r.emailData<today()?r.emailData:today())}]));$('marksent').disabled=false;
   if(ok){picked.clear();render();toast(l.length===1?'1 email segnata come inviata.':l.length+' email segnate come inviate.',()=>write(old))}};
 $('undo').onclick=async()=>{const f=undo;$('toast').hidden=true;try{await f?.()}catch(e){toast(why(e))}};
-$('csv').onclick=async()=>{const F=[['nome','Nome'],['progetto','Progetto'],['gruppo','Settore'],['comune','Comune'],['sitoAttuale','Sito attuale'],['sitoNuovo','Sito nuovo'],['email','Email'],['emailStato','Stato email'],['emailData','Programmata per'],['inviataIl','Inviata il'],['esito','Esito'],['telefono','Telefono'],['note','Note']];
+$('csv').onclick=async()=>{const F=[['nome','Nome'],['progetto','Progetto'],['gruppo','Settore'],['comune','Comune'],['sitoAttuale','Sito attuale'],['sitoNuovo','Sito nuovo'],['email','Email'],['emailStato','Stato email'],['emailData','Programmata per'],['inviataIl','Inviata il'],['esito','Esito'],['telefono','Telefono'],['fatturato','Fatturato'],['fatturatoAnno','Anno bilancio'],['fatturatoNota','Nota fatturato'],['note','Note']];
   const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   try{await downloads.save({filename:`registro-siti-${today()}.csv`,data:'\ufeff'+[F.map(f=>q(f[1])).join(';'),...shown().map(r=>F.map(f=>q(r[f[0]])).join(';'))].join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Download non riuscito. Riprova.')}};
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);if(((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing))&&!$('panel').open){e.preventDefault();$('cerca').click();$('q').select()}});
