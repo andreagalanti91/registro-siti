@@ -69,7 +69,8 @@ button.stat:hover>span,button.stat[aria-pressed=true]>span{color:var(--ink)}butt
 #days{margin-top:14px;display:grid;gap:2px}
 .day{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;gap:10px;background:none;border:0;padding:3px 0;border-radius:9px;text-align:left;font-size:14px;color:var(--soft);min-height:28px}
 .day>span:last-child{text-align:right;font-size:13px;white-space:nowrap}
-.cells{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.day.stacco{margin-top:12px}
+.cells{display:grid;grid-template-columns:repeat(var(--n,15),1fr);gap:4px}
 .cells i{height:22px;border-radius:6px;background:var(--fill)}
 .cells i.programmata{background:var(--dim)}.cells i.inviata,.cells i.contattata{background:var(--teal2)}.cells i.conferma{background:#7d6334}.cells i.respinta{background:#9c464a}
 .legend i.programmata{background:var(--dim)}.legend i.inviata{background:var(--teal2)}
@@ -321,8 +322,10 @@ function band(){
   $('places').innerHTML=top.map(([c,n])=>`<button class="place" data-place="${esc(c)}" aria-pressed="${S.q===c}" aria-label="${esc(c)}: ${n} clienti"><b>${n}</b><i style="height:calc((100% - 76px)*${n/mx})"></i><span>${esc(c)}</span></button>`).join('');
   const g={};plan.forEach(r=>(g[r.emailData]??=[]).push(r));
   const ord={inviata:0,contattata:0,respinta:1,conferma:2,programmata:3};
-  $('days').innerHTML=Object.keys(g).sort().map(d=>{const l=g[d].slice().sort((x,y)=>(ord[key(x)]??4)-(ord[key(y)]??4)||(x.ordine??999)-(y.ordine??999)),n=l.filter(r=>key(r)==='inviata').length;
-    return `<button class="day" data-day="${esc(d)}" aria-pressed="${S.day===d}" aria-label="${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}: ${n} inviate su ${l.length}"><span>${esc(fd(d,{weekday:'short',day:'numeric'}))}</span><span class="cells" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i ${l[i]?`class="${key(l[i])}" title="${esc(l[i].nome)}"`:''}></i>`).join('')}</span><span>${n} su ${l.length}</span></button>`}).join('');
+  const dd=Object.keys(g).sort(),nc=Math.max(10,...dd.map(d=>g[d].length));
+  $('days').style.setProperty('--n',nc);
+  $('days').innerHTML=dd.map((d,i)=>{const stacco=i&&dt(d)-dt(dd[i-1])>1.5*864e5;const l=g[d].slice().sort((x,y)=>(ord[key(x)]??4)-(ord[key(y)]??4)||(x.ordine??999)-(y.ordine??999)),n=l.filter(r=>key(r)==='inviata').length;
+    return `<button class="day${stacco?' stacco':''}" data-day="${esc(d)}" aria-pressed="${S.day===d}" aria-label="${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}: ${n} inviate su ${l.length}"><span>${esc(fd(d,{weekday:'short',day:'numeric'}))}</span><span class="cells" aria-hidden="true">${Array.from({length:nc},(_,i)=>`<i ${l[i]?`class="${key(l[i])}" title="${esc(l[i].nome)}"`:''}></i>`).join('')}</span><span>${n} su ${l.length}</span></button>`}).join('');
   const q=rows.filter(r=>key(r)==='programmata').sort((x,y)=>(x.emailData||'9')<(y.emailData||'9')?-1:x.emailData===y.emailData?(x.ordine??999)-(y.ordine??999):1),f=rows.filter(r=>['conferma','respinta'].includes(key(r))||r.esito==='interessato');
   $('nseg').innerHTML=[['p','Prossime',q.length],['f','Da gestire',f.length]].map(([k,t,n])=>`<button data-next="${k}" aria-pressed="${NX===k}">${t}<span>${n}</span></button>`).join('');
   const li=NX==='p'?q:f,pos=$('nextl').scrollTop;
