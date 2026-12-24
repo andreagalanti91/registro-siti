@@ -125,8 +125,6 @@ legend{font-size:18px;font-weight:600;padding:0;margin-bottom:12px}
 .dock span{white-space:nowrap;font-weight:500}.dock .btn{background:transparent;border-color:transparent;color:inherit;white-space:nowrap;padding:0 12px}
 .dock .btn:hover{background:light-dark(#ffffff24,#0000001c)}.dock .btn.main{background:var(--bg);color:var(--ink)}
 #toast{bottom:calc(20px + env(safe-area-inset-bottom));z-index:30}
-#wd{width:min(480px,calc(100vw - 24px));border-radius:14px;margin:auto}.wb{padding:24px}.wb h2{font-size:22px;line-height:1.2;margin:0 0 8px}.wb p{margin:0 0 16px;color:var(--soft)}
-.wb output{display:block;background:var(--fill);border-radius:var(--r);padding:16px;font-size:20px;font-weight:600;letter-spacing:.04em;overflow-wrap:anywhere;margin-bottom:16px;user-select:all}.wa{display:flex;gap:8px;flex-wrap:wrap}.wa .bare{margin-left:auto}
 .bar{background:var(--alertbg);color:var(--alert);padding-block:12px;font-weight:500}
 
 @media(max-width:1200px){.c1{width:27%}.c5{width:170px}}
@@ -153,7 +151,6 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
     <div class="top">
       <h1>Registro siti</h1>
       <span class="saved" id="saved" role="status"></span>
-      <!--web-no--><button class="btn" id="web"><svg class="i" aria-hidden="true"><use href="#key"/></svg><span class="t">Password pagina web</span><span class="vh">Password pagina web</span></button><!--/web-no-->
       <button class="btn" id="csv" hidden><svg class="i" aria-hidden="true"><use href="#down"/></svg><span class="t">Scarica CSV</span><span class="vh">Scarica CSV</span></button>
       <button class="btn main" id="add"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Aggiungi cliente</button>
     </div>
@@ -206,16 +203,8 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
   <div class="pf"><button type="button" class="btn bare danger" id="del">Elimina</button><button class="btn main" id="save">Salva</button></div>
 </form></dialog>
 
-<!--web-no--><dialog id="wd" aria-labelledby="wt"><div class="wb">
-  <h2 id="wt">Password della pagina web</h2>
-  <p id="wp"></p>
-  <output id="wv" hidden></output>
-  <div class="wa"><button class="btn main" id="wgo"></button><button class="btn" id="wcopy" hidden>Copia</button><button class="btn bare" id="wx">Chiudi</button></div>
-</div></dialog><!--/web-no-->
-
 <svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-4 4 3 3"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -356,25 +345,6 @@ $('csv').onclick=async()=>{const F=[['nome','Nome'],['progetto','Progetto'],['gr
   try{await downloads.save({filename:`registro-siti-${today()}.csv`,data:'\ufeff'+[F.map(f=>q(f[1])).join(';'),...shown().map(r=>F.map(f=>q(r[f[0]])).join(';'))].join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Download non riuscito. Riprova.')}};
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);if(((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing))&&!$('panel').open){e.preventDefault();$('q').focus();$('q').select()}});
 
-/*web-no*/
-// Password della copia web: nasce qui nel browser e non viene salvata. Nel registro resta solo una coppia di chiavi, con quella privata chiusa dalla password.
-{const b=x=>btoa(String.fromCharCode(...new Uint8Array(x))),R=n=>crypto.getRandomValues(new Uint8Array(n)),K=crypto.subtle,AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let pw='',doc=null;
-const vista=(p,go,v)=>{$('wp').textContent=p;$('wgo').textContent=go||'';$('wgo').hidden=!go;$('wv').hidden=$('wcopy').hidden=!v;$('wv').textContent=v||'';$('wcopy').textContent='Copia'};
-const inizio=async()=>{pw='';doc=null;vista('Controllo…');let c;try{c=(await db.doc('meta/chiave').get()).data()}catch{return vista('Il registro non risponde. Chiudi e riprova.')}
-  vista(c?`Una password è già attiva dal ${new Date(c.creata).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}. Se l’hai persa creane una nuova: quella vecchia smette di valere dal prossimo aggiornamento della pagina.`:'Crea la password che apre la pagina su GitHub. La vedi solo tu e solo una volta.',c?'Crea una nuova password':'Crea password')};
-$('web').onclick=()=>{if(!db)return toast('Il registro non è collegato. Riprova tra poco.');$('wd').showModal();inizio()};
-$('wx').onclick=()=>$('wd').close();$('wd').onclose=()=>{pw='';doc=null;$('wv').textContent=''};
-$('wcopy').onclick=async()=>{try{await navigator.clipboard.writeText(pw);$('wcopy').textContent='Copiata'}catch{getSelection().selectAllChildren($('wv'));$('wcopy').textContent='Selezionata'}};
-$('wgo').onclick=async()=>{const g=$('wgo');g.disabled=true;try{
-  if(!doc){vista('Creo la password…');
-    const p=[...R(24)].map(x=>AB[x%32]).join(''),sale=R(16),iv=R(12),giri=1000000;
-    const kp=await K.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
-    const w=await K.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sale,iterations:giri},await K.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt']);
-    doc={giri,sale:b(sale),iv:b(iv),privata:b(await K.encrypt({name:'AES-GCM',iv},w,await K.exportKey('pkcs8',kp.privateKey))),pubblica:b(await K.exportKey('spki',kp.publicKey)),creata:new Date().toISOString()};
-    pw=p.match(/.{4}/g).join('-');vista('Salvala adesso nell’app Password o dove tieni le altre. Non scriverla in chat: nessuno può recuperarla, nemmeno Claude.','L’ho salvata, attivala',pw)}
-  else{$('wp').textContent='Attivo la password…';await db.doc('meta/chiave').set(doc);vista('Password attiva. La userai per aprire la pagina su GitHub.');pw='';doc=null}
-}catch(e){doc?$('wp').textContent='Password non attivata. Controlla la connessione e premi di nuovo.':vista('Questo browser non riesce a creare la password. Prova con Chrome o Safari aggiornati.')}g.disabled=false}}
-/*/web-no*/
 const boot=saved=>{
   if(saved?.S){S={...S,...saved.S};$('q').value=S.q}
   $('out').innerHTML='<div class="sk"><i></i><i></i><i></i><i></i></div>'.repeat(6);

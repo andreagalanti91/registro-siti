@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ze5Ng0jA25SBt5+8ebkVOXEH7tpCJQF5k1n2T0SJza4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HUXm164G88l87Pe3WjI7s1ICzKf7HtVlvwWTOSH0Njg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Area riservata</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -127,8 +127,6 @@ legend{font-size:18px;font-weight:600;padding:0;margin-bottom:12px}
 .dock span{white-space:nowrap;font-weight:500}.dock .btn{background:transparent;border-color:transparent;color:inherit;white-space:nowrap;padding:0 12px}
 .dock .btn:hover{background:light-dark(#ffffff24,#0000001c)}.dock .btn.main{background:var(--bg);color:var(--ink)}
 #toast{bottom:calc(20px + env(safe-area-inset-bottom));z-index:30}
-#wd{width:min(480px,calc(100vw - 24px));border-radius:14px;margin:auto}.wb{padding:24px}.wb h2{font-size:22px;line-height:1.2;margin:0 0 8px}.wb p{margin:0 0 16px;color:var(--soft)}
-.wb output{display:block;background:var(--fill);border-radius:var(--r);padding:16px;font-size:20px;font-weight:600;letter-spacing:.04em;overflow-wrap:anywhere;margin-bottom:16px;user-select:all}.wa{display:flex;gap:8px;flex-wrap:wrap}.wa .bare{margin-left:auto}
 .bar{background:var(--alertbg);color:var(--alert);padding-block:12px;font-weight:500}
 
 @media(max-width:1200px){.c1{width:27%}.c5{width:170px}}
@@ -174,7 +172,6 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
     <div class="top">
       <h1>Registro siti</h1>
       <span class="saved" id="saved" role="status"></span>
-      
       <button class="btn" id="csv" hidden><svg class="i" aria-hidden="true"><use href="#down"/></svg><span class="t">Scarica CSV</span><span class="vh">Scarica CSV</span></button>
       <button class="btn main" id="add"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Aggiungi cliente</button>
     </div>
@@ -228,12 +225,9 @@ td[data-l]{display:grid;align-items:baseline;grid-template-columns:94px minmax(0
   <div class="pf"><button type="button" class="btn bare danger" id="del">Elimina</button><button class="btn main" id="save">Salva</button></div>
 </form></dialog>
 
-
-
 </div>
 <svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-4 4 3 3"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -410,7 +404,6 @@ $('csv').onclick=async()=>{const F=[['nome','Nome'],['progetto','Progetto'],['gr
   const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   try{await downloads.save({filename:`registro-siti-${today()}.csv`,data:'\ufeff'+[F.map(f=>q(f[1])).join(';'),...shown().map(r=>F.map(f=>q(r[f[0]])).join(';'))].join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Download non riuscito. Riprova.')}};
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);if(((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing))&&!$('panel').open){e.preventDefault();$('q').focus();$('q').select()}});
-
 
 const boot=saved=>{
   if(saved?.S){S={...S,...saved.S};$('q').value=S.q}
