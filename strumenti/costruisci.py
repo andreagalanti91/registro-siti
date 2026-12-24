@@ -11,7 +11,7 @@ s=re.sub(r'<!--web-no-->.*?<!--/web-no-->','',s,flags=re.S); s=re.sub(r'/\*web-n
 uno('<title>Registro siti</title>','<title>Area riservata</title>\n<meta name="robots" content="noindex,nofollow,noarchive">\n<meta name="referrer" content="no-referrer">')
 uno('</style>',(qui/'blocco.css').read_text()+'</style>')
 uno('<body>','<body>\n'+(qui/'blocco.html').read_text()+'<div id="app" hidden>')
-uno('    <section class="sends"','    <p class="copy">Copia di sola lettura del <span id="copiad"></span>. Per modificare apri il <a href="https://claude.ai/artifact/GgwNqX269Aqoza45sM6Sup" target="_blank" rel="noopener noreferrer">registro su claude.ai</a>.</p>\n    <section class="sends"')
+uno('  <section class="dash"','  <p class="copy">Copia di sola lettura del <span id="copiad"></span>. Per modificare apri il <a href="https://claude.ai/artifact/GgwNqX269Aqoza45sM6Sup" target="_blank" rel="noopener noreferrer">registro su claude.ai</a>.</p>\n  <section class="dash"')
 uno('<svg hidden xmlns','</div>\n<svg hidden xmlns')
 uno('const pic=(r,big)=>r.miniatura?','const pic=(r,big)=>T(r.miniatura)?')
 uno('${r.miniatura?`<img class="shot"','${T(r.miniatura)?`<img class="shot"')

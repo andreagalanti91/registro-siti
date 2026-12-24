@@ -30,7 +30,7 @@ L('lockf').onsubmit=async e=>{e.preventDefault();const g=L('go');if(g.disabled)r
     L('pw').value='';L('lock').remove();L('app').hidden=false;document.title='Registro siti';
     L('copiad').textContent=new Date(d.creato).toLocaleString('it-IT',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
     window.__boot();for(const x of L('form').elements)if(x.name)x.disabled=true;
-    L('head').tabIndex=-1;L('head').focus({preventScroll:true});
+    {const h=L('app').querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})};
     apri('anteprime',priv).then(p=>{const n=new DataView(p.buffer).getUint32(0),h=JSON.parse(new TextDecoder().decode(p.subarray(4,4+n))),o={};for(const k in h)o[k]=URL.createObjectURL(new Blob([p.subarray(4+n+h[k][0],4+n+h[k][0]+h[k][1])],{type:'image/jpeg'}));window.__th=o;agg.forEach(f=>f())}).catch(()=>{});
   }catch(x){L('lerr').textContent={password:'Password non corretta.',assente:'La pagina non è ancora attiva: manca la password o i dati.',rete:'Non riesco a scaricare i dati. Controlla la connessione e riprova.',browser:'Questo browser non può aprire la pagina. Aggiornalo e riprova.'}[x.message]||'I dati non si aprono. Riprova tra qualche minuto.';g.disabled=false;g.textContent='Apri';if(L('pw'))L('pw').select()}
 };
