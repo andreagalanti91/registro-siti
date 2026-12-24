@@ -1,0 +1,16 @@
+# Solo dati cifrati in questo repository, che è pubblico.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!chiave.json
+!dati.bin
+!anteprime.bin
+!strumenti/
+!strumenti/registro.html
+!strumenti/costruisci.py
+!strumenti/cifra.mjs
+!strumenti/blocco.html
+!strumenti/blocco.css
+!strumenti/blocco.js
